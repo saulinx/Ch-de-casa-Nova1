@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chá de Casa Nova - Login</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-start: #e9f9ee;
+    --bg-end: #d6f3dd;
+    --card-bg: rgba(255,255,255,0.84);
+    --text-main: #2f4f39;
+    --accent: #467a4f;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', 'EB Garamond', serif;
+    background: radial-gradient(circle at 15% 10%, #f6fff8 0%, var(--bg-start) 38%, var(--bg-end) 100%);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    position: relative;
+    width: min(95%, 600px);
+    background: var(--card-bg);
+    border: 1px solid rgba(70, 100, 65, 0.2);
+    border-radius: 30px;
+    padding: 50px 36px 36px;
+    box-shadow: 0 22px 34px rgba(34, 44, 40, 0.18);
+    text-align: center;
+    overflow: hidden;
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.35) 0%, rgba(232,246,232,0.1) 100%);
+    z-index: -1;
+}
+
+.laco-esq, .laco-dir {
+    display: none;
+}
+
+.decoracao-topo, .decoracao-fundo {
+    display: none;
+}
+
+.titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: #325337;
+    margin-bottom: 8px;
+}
+
+.subtitulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+    color: var(--accent);
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #486e4f;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(72, 115, 75, 0.25);
+    background: #f7faf8;
+    font-size: 1rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #4e845a;
+    box-shadow: 0 0 12px rgba(76, 118, 79, 0.2);
+    transform: translateY(-1px);
+}
+
+.botao button {
+    display: inline-block;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    background: linear-gradient(120deg, #4e8a5f, #2f5f39);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(20, 75, 36, 0.25);
+    transition: all 0.3s ease;
+}
+
+.botao button:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+}
+
+.welcome-message {
+    display: none;
+    margin-top: 22px;
+    background: rgba(72, 147, 71, 0.12);
+    border: 1px solid rgba(72, 147, 71, 0.22);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: left;
+}
+
+.welcome-message p {
+    margin: 0;
+    font-weight: 500;
+    color: #3c6545;
+}
+
+.enter-button a {
+    display: inline-block;
+    margin-top: 10px;
+    background: linear-gradient(120deg, #3c5536, #5b985d);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.enter-button a:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(31, 73, 38, 0.35);
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.login-container, .titulo, .subtitulo, .form-group, .botao, .welcome-message {
+    animation: fadeInUp 0.9s ease both;
+}
+
+@media (max-width: 768px) {
+    .login-container {
+        width: 92%;
+        padding: 36px 20px 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <div class="decoracao-topo"></div>
+    
+    <!-- LAÇOS -->
+    <img class="laco-esq" src="https://i.pinimg.com/originals/6f/36/1f/6f361f7d12d1cd25a90378bb262862f8.jpg" alt="Laço decorativo">
+    <img class="laco-dir" src="https://i.pinimg.com/originals/6f/36/1f/6f361f7d12d1cd25a90378bb262862f8.jpg" alt="Laço decorativo">
+
+    <div class="titulo">Chá de Casa Nova</div>
+    <div class="subtitulo">Saulo & Bianca</div>
+
+    <form id="loginForm" onsubmit="return handleSubmit()">
+        <div class="form-group">
+            <label for="nome">Digite seu nome:</label>
+            <input type="text" id="nome" name="nome" required placeholder="Seu nome aqui">
+        </div>
+        
+        <div class="botao">
+            <button type="submit">Entrar</button>
+        </div>
+    </form>
+
+    <div class="welcome-message" id="welcomeMessage">
+        <p id="welcomeText"></p>
+        <div class="enter-button">
+            <a href="lista-completa-redirect.html" onclick="setName()">Acessar Lista de Presentes</a>
+        </div>
+    </div>
+    
+    <div class="decoracao-fundo"></div>
+</div>
+
+<script>
+function handleSubmit() {
+    const nome = document.getElementById('nome').value.trim();
+    if (nome) {
+        const welcomeText = document.getElementById('welcomeText');
+        welcomeText.innerHTML = `Seja bem-vindo(a), <strong>${nome}</strong>, ao Chá de Casa Nova dos recém-casados Saulo e Bianca!`;
+        
+        document.getElementById('welcomeMessage').style.display = 'block';
+        document.querySelector('.enter-button').style.display = 'block';
+        
+        // Scroll to message
+        document.getElementById('welcomeMessage').scrollIntoView({ behavior: 'smooth' });
+        
+        // Store name for later use
+        localStorage.setItem('nomeVisitante', nome);
+        
+        // Add to visitors list
+        let visitantes = JSON.parse(localStorage.getItem('visitantes')) || [];
+        if (!visitantes.includes(nome)) {
+            visitantes.push(nome);
+            localStorage.setItem('visitantes', JSON.stringify(visitantes));
+        }
+    }
+    return false; // Prevent form submission
+}
+
+function setName() {
+    // Already set in handleSubmit, but ensure it's set
+    const nome = document.getElementById('nome').value.trim();
+    if (nome) {
+        localStorage.setItem('nomeVisitante', nome);
+    }
+}
+</script>
+
+</body>
+</html>
