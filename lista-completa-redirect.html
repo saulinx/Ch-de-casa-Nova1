@@ -68,6 +68,7 @@ a:hover {
 if (!localStorage.getItem('nomeVisitante')) {
     window.location.href = 'index.html';
 } else {
+    localStorage.setItem('acessouRedirect', 'true');
     setTimeout(() => {
         window.location.href = 'lista-completa.html';
     }, 1200);
